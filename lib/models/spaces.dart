@@ -4,8 +4,11 @@ import 'package:thirdspaces/models/space.dart';
 class Spaces {
   List<Space> _spaces;
 
+  // Simple constructor which initializes spaces to the given list of spaces
   Spaces({required List<Space> spaces}) : _spaces = spaces;
 
+  // Adds the given space to the list of spaces or replaces the existing entry with the same
+  // id if the id exists in the list
   void upsertSpace(Space space) {
     final int index = _spaces.indexWhere((s) => s.id == space.id);
     
