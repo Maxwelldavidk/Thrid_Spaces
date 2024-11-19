@@ -15,16 +15,8 @@ class Space {
     required this.description
   });
 
-  // Constructor to create a new Space with the given space's id and given newName
-  Space.updateName(Space space, String newName)
-    : id = space.id,
-      latitude = space.latitude,
-      longitude = space.longitude,
-      name = newName,
-      description = space.description;
-
-  // Constructor to create a new Space with the given space's id and given newDescription
-  Space.updateDescription(Space space, String newDescription)
+  // Constructor to create a new Space with the given space's id and given newName and newDescription
+  Space.updateSpace(Space space, String newName, String newDescription)
     : id = space.id,
       latitude = space.latitude,
       longitude = space.longitude,
