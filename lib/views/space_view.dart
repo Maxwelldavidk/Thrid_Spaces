@@ -30,7 +30,7 @@ class _SpaceViewState extends State<EntryView>{
       backgroundColor: const Color.fromARGB(255, 253, 253, 253),
       appBar: AppBar(
         backgroundColor: const Color.fromARGB(255, 49, 48, 73), 
-        title: Text('Welcome to This Space', 
+        title: Text('Welcome to Your Space', 
         style: GoogleFonts.abhayaLibre(color: Color.fromARGB(255, 216, 217, 227),
         fontWeight: FontWeight.bold,
         fontSize: 35,),

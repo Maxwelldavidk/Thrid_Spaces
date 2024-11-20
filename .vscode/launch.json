@@ -5,10 +5,10 @@
             "request": "launch",
             "type": "dart",
             "flutterMode": "debug",
-            "args": [
-                "--dart-define",
-                "ACCESS_TOKEN=pk.eyJ1IjoiYW5uaWthbG0iLCJhIjoiY2xzb2U1YjJvMGVsNTJqcDVxbGttMHh4cCJ9.RfegwvMd0JKcqH8P4j60NQ"
-            ],
+            // "args": [
+            //     "--dart-define",
+            //     "ACCESS_TOKEN=pk.eyJ1IjoiYW5uaWthbG0iLCJhIjoiY2xzb2U1YjJvMGVsNTJqcDVxbGttMHh4cCJ9.RfegwvMd0JKcqH8P4j60NQ"
+            // ],
           }
     ]
 
