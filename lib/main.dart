@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
 void main() {
+  String ACCESS_TOKEN = String.fromEnvironment("ACCESS_TOKEN");
+  MapboxOptions.setAccessToken(ACCESS_TOKEN);
   runApp(const MyApp());
 }
 
