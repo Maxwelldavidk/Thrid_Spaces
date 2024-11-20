@@ -4,23 +4,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
-
-  // Pass your access token to MapboxOptions so you can load a map
-  String ACCESS_TOKEN = const String.fromEnvironment("ACCESS_TOKEN");
-  MapboxOptions.setAccessToken(ACCESS_TOKEN);
-
-  // Define options for your camera
-  CameraOptions camera = CameraOptions(
-    center: Point(coordinates: Position(-98.0, 39.5)),
-    zoom: 2,
-    bearing: 0,
-    pitch: 0);
-
-  // Run your application, passing your CameraOptions to the MapWidget
-  runApp(MaterialApp(home: MapWidget(
-    cameraOptions: camera,
-  )));
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
