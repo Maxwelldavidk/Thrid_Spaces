@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:thirdspaces/providers/position_provider.dart';
+import 'package:provider/provider.dart';
+import 'package:thirdspaces/views/loading_screen.dart';
 import 'package:thirdspaces/views/navigation_bar.dart';
 
 void main() {
@@ -39,16 +42,24 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: const Text('ThirdSpaces', semanticsLabel: 'ThirdSpaces',),
-      ),
-      body: _currentView == 'list' ? ListView() : const Placeholder(),
-        bottomNavigationBar: NavBar(
-          currentView: _currentView,
-          onViewSelected: _switchView,
+    return Consumer<PositionProvider>(
+      builder: (context, positionProvider, child) {
+        // if there isnt an update yet, show loading screen.
+        if (!positionProvider.positionKnown) {
+          return const LoadingScreen();
+        }
+      return Scaffold(
+        appBar: AppBar(
+          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+          title: const Text('ThirdSpaces', semanticsLabel: 'ThirdSpaces',),
         ),
-      );
+        body: _currentView == 'list' ? ListView() : const Placeholder(),
+          bottomNavigationBar: NavBar(
+            currentView: _currentView,
+            onViewSelected: _switchView,
+          ),
+        );
+      }
+    );
   }
 }
