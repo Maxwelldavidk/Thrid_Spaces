@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:thirdspaces/views/navigation_bar.dart';
 
 void main() {
   runApp(const MyApp());
@@ -29,26 +28,35 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  String _currentView = 'list';
-
-  void _switchView(String view) {
-    setState(() {
-      _currentView = view;
-    });
-  }
+  int _currentTabIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        backgroundColor: Colors.white,
         title: const Text('ThirdSpaces', semanticsLabel: 'ThirdSpaces',),
       ),
-      body: _currentView == 'list' ? ListView() : const Placeholder(),
-        bottomNavigationBar: NavBar(
-          currentView: _currentView,
-          onViewSelected: _switchView,
-        ),
+      bottomNavigationBar: NavigationBar(
+        onDestinationSelected: (int index) {
+          setState((){
+            _currentTabIndex = index;
+          });
+        },
+        indicatorColor: Colors.grey,
+        selectedIndex: _currentTabIndex,
+        destinations: const<Widget>[
+          NavigationDestination(icon: Icon(Icons.list), label: "List view"),
+          NavigationDestination(icon: Icon(Icons.location_on), label: "Map view")
+        ]
+      ),
+      body: Center(child: 
+        switch(_currentTabIndex) {
+          0 => ListView(),
+          1 => const Placeholder(),
+          _ => const Placeholder()
+        }
+      ),
       );
   }
 }
