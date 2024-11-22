@@ -11,11 +11,14 @@ class SpacesProvider extends ChangeNotifier {
 
   List<Space> get spaces => _spaces.spaces;
 
-
-
   // Proxies the call to upsert a space and notifies listeners
   void upsertSpace(Space space) {
     _spaces.upsertSpace(space);
+    notifyListeners();
+  }
+
+  // Placeholder method for deleting a space
+  void deleteSpace(Space space) {
     notifyListeners();
   }
 }
