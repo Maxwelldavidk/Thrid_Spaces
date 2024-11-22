@@ -46,9 +46,9 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
-	<dict>
-    	<key>NSAllowsArbitraryLoads</key>
-    	<true/>
-	</dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+	<key>NSLocationUsageDescription</key>
+	<string>to use geolocator</string>	
 </dict>
 </plist>

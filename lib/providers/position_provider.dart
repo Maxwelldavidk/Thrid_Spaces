@@ -7,15 +7,15 @@ import 'package:geolocator/geolocator.dart';
 class PositionProvider extends ChangeNotifier {
   double latitude = 0; // Horizontal position
   double longitude = 0; // Vertical position
-  bool positionKnown = true;//false; // Updated to true when the devices location is known
+  bool positionKnown = false; // Updated to true when the devices location is known
   Timer? _positionTimer; // The timer which dictates when we update location
 
   // Initializes the PositionProvider with a timer to update location every second
   PositionProvider() {
     // Edit this line to change the interval at which the location updates
-    // _positionTimer = Timer.periodic(const Duration(seconds: 1), (Timer timer) {
-    //   _updatePosition(); 
-    // });
+    _positionTimer = Timer.periodic(const Duration(seconds: 1), (Timer timer) {
+      _updatePosition(); 
+    });
   }
 
   // Updates the position, positionKnown, and notifies consumers of this provider
