@@ -9,6 +9,10 @@ class SpacesProvider extends ChangeNotifier {
   // Simple constructor which initializes the provider with the given Spaces
   SpacesProvider({required Spaces spaces}) : _spaces = spaces;
 
+  List<Space> get spaces => _spaces.spaces;
+
+
+
   // Proxies the call to upsert a space and notifies listeners
   void upsertSpace(Space space) {
     _spaces.upsertSpace(space);

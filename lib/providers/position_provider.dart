@@ -14,7 +14,7 @@ class PositionProvider extends ChangeNotifier {
   PositionProvider() {
     // Edit this line to change the interval at which the location updates
     _positionTimer = Timer.periodic(const Duration(seconds: 1), (Timer timer) {
-      _updatePosition();
+      _updatePosition(); 
     });
   }
 

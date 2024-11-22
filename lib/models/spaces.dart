@@ -7,6 +7,10 @@ class Spaces {
   // Simple constructor which initializes spaces to the given list of spaces
   Spaces({required List<Space> spaces}) : _spaces = spaces;
 
+    // Getter to expose the list of spaces
+  List<Space> get spaces => _spaces;
+
+
   // Adds the given space to the list of spaces or replaces the existing entry with the same
   // id if the id exists in the list
   void upsertSpace(Space space) {
