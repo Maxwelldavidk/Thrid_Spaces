@@ -17,64 +17,73 @@ class ListSpacesView extends StatelessWidget {
       children: [
         spaces.isEmpty
             ? Center(
-                child: Text(
-                  'No spaces saved yet!',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                        color: Colors.grey,
-                      ),
+                child: Semantics(
+                  label: 'No saved spaces available',
+                  child: Text(
+                    'No spaces saved yet!',
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          color: Colors.grey,
+                        ),
+                  ),
                 ),
               )
             : ListView.builder(
                 itemCount: spaces.length,
                 itemBuilder: (context, index) {
                   final Space space = spaces[index];
-                  return ListTile(
-                    key: ValueKey(space.id),
-                    title: Text(space.name),
-                    subtitle: Text(space.description),
-                    onTap: () async {
-                      // Navigate to SpaceView when tapped
-                      final updatedSpace = await Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => SpaceView(space: space),
-                        ),
-                      );
-                      // If space was updated, save it to the provider
-                      if (updatedSpace != null && updatedSpace is Space) {
-                        spacesProvider.upsertSpace(updatedSpace);
-                      }
-                    },
+                  return Semantics(
+                    label: 'Space: ${space.name}, ${space.description}',
+                    child: ListTile(
+                      key: ValueKey(space.id),
+                      title: Text(space.name),
+                      subtitle: Text(space.description),
+                      onTap: () async {
+                        // Navigate to SpaceView when tapped
+                        final updatedSpace = await Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => SpaceView(space: space),
+                          ),
+                        );
+                        // If space was updated, save it to the provider
+                        if (updatedSpace != null && updatedSpace is Space) {
+                          spacesProvider.upsertSpace(updatedSpace);
+                        }
+                      },
+                    ),
                   );
                 },
               ),
         Positioned(
           bottom: 16,
           right: 16,
-          child: FloatingActionButton(
-            onPressed: () async {
-              // Navigate to SpaceView for a new space
-              final newSpace = await Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => SpaceView(
-                    space: Space(
-                      id: DateTime.now().millisecondsSinceEpoch, // Unique ID
-                      latitude: 0.0,
-                      longitude: 0.0,
-                      name: '',
-                      description: '',
+          child: Semantics(
+            label: 'Add a new space',
+            child: FloatingActionButton(
+              onPressed: () async {
+                // Navigate to SpaceView for a new space
+                final newSpace = await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => SpaceView(
+                      space: Space(
+                        id: DateTime.now().millisecondsSinceEpoch, // Unique ID
+                        latitude: 0.0,
+                        longitude: 0.0,
+                        name: '',
+                        description: '',
+                      ),
                     ),
                   ),
-                ),
-              );
-              // If a new space was created, save it to the provider
-              if (newSpace != null && newSpace is Space) {
-                spacesProvider.upsertSpace(newSpace);
-              }
-            },
-            child: const Icon(Icons.add),
-            tooltip: 'Add New Space',
+                );
+                // If a new space was created, save it to the provider
+                if (newSpace != null && newSpace is Space) {
+                  spacesProvider.upsertSpace(newSpace);
+                }
+              },
+              tooltip: 'Add New Space',
+              child: const Icon(Icons.add),
+            ),
           ),
         ),
       ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:thirdspaces/models/space.dart';
 import 'package:thirdspaces/providers/position_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:thirdspaces/views/loading_screen.dart';
@@ -7,12 +8,33 @@ import 'package:thirdspaces/views/list_view.dart';
 import 'package:thirdspaces/models/spaces.dart';
 
 void main() {
+
+// Create mock data for Spaces
+  final mockSpaces = Spaces(spaces: [
+    Space(
+      id: 1,
+      name: "Coffee Shop", // Example space 1
+      description: "A cozy place with great coffee.",
+      latitude: 47.6097,
+      longitude: -122.3331,
+    ),
+    Space(
+      id: 2,
+      name: "Library", // Example space 2
+      description: "Quiet study space with Wi-Fi.",
+      latitude: 47.6205,
+      longitude: -122.3493,
+    ),
+  ]);
+
+
+
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => PositionProvider()),
         ChangeNotifierProvider(
-          create: (_) => SpacesProvider(spaces: Spaces(spaces: [])),
+          create: (_) => SpacesProvider(spaces: mockSpaces),  //Spaces(spaces: [])),
         ),
       ],
       child: const MyApp(),
