@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:thirdspaces/providers/position_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:thirdspaces/views/loading_screen.dart';
-import 'package:thirdspaces/views/navigation_bar.dart';
 
 void main() {
   runApp(const MyApp());
