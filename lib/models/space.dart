@@ -20,6 +20,6 @@ class Space {
     : id = space.id,
       latitude = space.latitude,
       longitude = space.longitude,
-      name = newDescription,
-      description = space.description;
+      name = newName,
+      description = newDescription;
 }
