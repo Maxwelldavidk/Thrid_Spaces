@@ -2,10 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:thirdspaces/providers/position_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:thirdspaces/views/loading_screen.dart';
-import 'package:thirdspaces/views/navigation_bar.dart';
+import 'package:thirdspaces/providers/spaces_provider.dart';
+import 'package:thirdspaces/views/list_view.dart';
+import 'package:thirdspaces/models/spaces.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => PositionProvider()),
+        ChangeNotifierProvider(
+          create: (_) => SpacesProvider(spaces: Spaces(spaces: [])),
+        ),
+      ],
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -34,41 +46,51 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   int _currentTabIndex = 0;
 
+  // Titles for each tab
+  final List<String> _titles = [
+    'Saved Spaces', // Title for List View
+    'Map View',     // Title for Map View
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Consumer<PositionProvider>(
       builder: (context, positionProvider, child) {
-        // if there isnt an update yet, show loading screen.
         if (!positionProvider.positionKnown) {
           return const LoadingScreen();
         }
-      return Scaffold(
-        appBar: AppBar(
-          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-          title: const Text('ThirdSpaces', semanticsLabel: 'ThirdSpaces',),
-        ),
-        bottomNavigationBar: NavigationBar(
-        onDestinationSelected: (int index) {
-          setState((){
-            _currentTabIndex = index;
-          });
-        },
-        indicatorColor: Colors.grey,
-        selectedIndex: _currentTabIndex,
-        destinations: const<Widget>[
-          NavigationDestination(icon: Icon(Icons.list), label: "List view"),
-          NavigationDestination(icon: Icon(Icons.location_on), label: "Map view")
-        ]
-      ),
-      body: Center(child: 
-        switch(_currentTabIndex) {
-          0 => ListView(),
-          1 => const Placeholder(),
-          _ => const Placeholder()
-        }
-      ),
+
+        return Scaffold(
+          appBar: AppBar(
+            backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+            title: Text(
+              _titles[_currentTabIndex], // Dynamic title
+              semanticsLabel: _titles[_currentTabIndex],
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+          ),
+          bottomNavigationBar: NavigationBar(
+            onDestinationSelected: (int index) {
+              setState(() {
+                _currentTabIndex = index;
+              });
+            },
+            indicatorColor: Colors.grey,
+            selectedIndex: _currentTabIndex,
+            destinations: const <Widget>[
+              NavigationDestination(icon: Icon(Icons.list), label: "List view"),
+              NavigationDestination(icon: Icon(Icons.location_on), label: "Map view"),
+            ],
+          ),
+          body: Center(
+            child: switch (_currentTabIndex) {
+              0 => const ListSpacesView(),
+              1 => const Placeholder(),
+              _ => const Placeholder(),
+            },
+          ),
         );
-      }
+      },
     );
   }
 }
