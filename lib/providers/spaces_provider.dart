@@ -19,6 +19,7 @@ class SpacesProvider extends ChangeNotifier {
 
   // Placeholder method for deleting a space
   void deleteSpace(Space space) {
+    _spaces.deleteSpace(space);
     notifyListeners();
   }
 }
