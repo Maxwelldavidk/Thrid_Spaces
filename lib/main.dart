@@ -6,6 +6,7 @@ import 'package:thirdspaces/views/loading_screen.dart';
 import 'package:thirdspaces/providers/spaces_provider.dart';
 import 'package:thirdspaces/views/list_view.dart';
 import 'package:thirdspaces/models/spaces.dart';
+import 'package:thirdspaces/views/map_view.dart';
 
 void main() {
 
@@ -107,7 +108,7 @@ class _MyHomePageState extends State<MyHomePage> {
           body: Center(
             child: switch (_currentTabIndex) {
               0 => const ListSpacesView(),
-              1 => const Placeholder(),
+              1 => MapView(),
               _ => const Placeholder(),
             },
           ),
