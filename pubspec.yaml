@@ -43,6 +43,12 @@ dependencies:
   loading_animation_widget: ^1.3.0
   provider: ^6.1.2
   latlong2: ^0.9.1
+  isar:
+    hosted: https://pub.isar-community.dev
+    version: 4.0.3
+  isar_flutter_libs:
+    hosted: https://pub.isar-community.dev
+    version: 4.0.3
 
 dev_dependencies:
   flutter_test:
