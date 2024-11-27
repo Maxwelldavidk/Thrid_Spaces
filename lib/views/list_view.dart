@@ -101,7 +101,6 @@ class ListSpacesView extends StatelessWidget {
                   MaterialPageRoute(
                     builder: (context) => SpaceView(
                       space: Space(
-                        id: DateTime.now().millisecondsSinceEpoch, // Unique ID
                         latitude: 0.0,
                         longitude: 0.0,
                         name: '',

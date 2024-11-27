@@ -1,33 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:isar/isar.dart';
 import 'package:thirdspaces/models/space.dart';
 import 'package:thirdspaces/providers/position_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:thirdspaces/views/loading_screen.dart';
 import 'package:thirdspaces/providers/spaces_provider.dart';
 import 'package:thirdspaces/views/list_view.dart';
-import 'package:thirdspaces/models/spaces.dart';
 import 'package:thirdspaces/views/map_view.dart';
+import 'package:path_provider/path_provider.dart';
 
-void main() {
 
-// Create mock data for Spaces
-  final mockSpaces = Spaces(spaces: [
-    Space(
-      id: 1,
-      name: "Coffee Shop", // Example space 1
-      description: "A cozy place with great coffee.",
-      latitude: 47.6097,
-      longitude: -122.3331,
-    ),
-    Space(
-      id: 2,
-      name: "Library", // Example space 2
-      description: "Quiet study space with Wi-Fi.",
-      latitude: 47.6205,
-      longitude: -122.3493,
-    ),
-  ]);
-
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final dir = await getApplicationDocumentsDirectory();
+  final isar = await Isar.open([SpaceSchema], directory: dir.path);
 
 
   runApp(
@@ -35,7 +21,7 @@ void main() {
       providers: [
         ChangeNotifierProvider(create: (_) => PositionProvider()),
         ChangeNotifierProvider(
-          create: (_) => SpacesProvider(spaces: mockSpaces),  //Spaces(spaces: [])),
+          create: (_) => SpacesProvider(isar: isar),  //Spaces(spaces: [])),
         ),
       ],
       child: const MyApp(),
