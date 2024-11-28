@@ -95,24 +95,51 @@ class ListSpacesView extends StatelessWidget {
                 backgroundColor: Theme.of(context).colorScheme.primary, // Use theme color
               ),
               onPressed: () async {
+                // get position for new space
+                final positionProvider = Provider.of<PositionProvider>(context, listen: false);
+                double currentLatitude = 0.0;
+                double currentLongitude = 0.0;
+
+                // try to get the current location
+                if (positionProvider.positionKnown) {
+                  currentLatitude = positionProvider.latitude;
+                  currentLongitude = positionProvider.longitude;
+                } else {
+                  try {
+                    // fetch the current location if not already known
+                    final position = await Geolocator.getCurrentPosition();
+                    currentLatitude = position.latitude;
+                    currentLongitude = position.longitude;
+                  } catch (e) {
+                    if (context.mounted) { // add context.mounted
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('Unable to fetch current location: $e')),
+                      );
+                    }
+                    // errors
+                  }
+                }
                 // Navigate to SpaceView for a new space
-                final newSpace = await Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => SpaceView(
-                      space: Space(
-                        id: DateTime.now().millisecondsSinceEpoch, // Unique ID
-                        latitude: 0.0,
-                        longitude: 0.0,
-                        name: '',
-                        description: '',
+                // added check for context mounted bcs of buildcontext across async gaps
+                if (context.mounted) {
+                  final newSpace = await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => SpaceView(
+                        space: Space(
+                          id: DateTime.now().millisecondsSinceEpoch, // Unique ID
+                          latitude: currentLatitude, // add long and lat
+                          longitude: currentLongitude,
+                          name: '',
+                          description: '',
+                        ),
                       ),
                     ),
-                  ),
-                );
-                // If a new space was created, save it to the provider
-                if (newSpace != null && newSpace is Space) {
-                  spacesProvider.upsertSpace(newSpace);
+                  );
+                  // If a new space was created, save it to the provider
+                  if (newSpace != null && newSpace is Space) {
+                    spacesProvider.upsertSpace(newSpace);
+                  }
                 }
               },
               child: const Icon(Icons.add, color: Colors.white),
