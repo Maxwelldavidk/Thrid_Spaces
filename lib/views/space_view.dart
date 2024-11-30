@@ -4,9 +4,9 @@ import 'package:provider/provider.dart';
 import 'package:thirdspaces/models/space.dart';
 import 'package:thirdspaces/providers/spaces_provider.dart';
 
-
+// User interface when editing, viewing, or creating a new space
 class SpaceView extends StatefulWidget {
-  final Space space;
+  final Space space; // current entry
 
   const SpaceView({super.key, required this.space});
 
@@ -14,8 +14,9 @@ class SpaceView extends StatefulWidget {
   State<SpaceView> createState() => _SpaceViewState();
 }
 
+// State for the space view
 class _SpaceViewState extends State<SpaceView>{
-  late TextEditingController descriptionController; //added
+  late TextEditingController descriptionController; // lets the description be updated in real time
   String currentText = '';
   String currentTitle = '';
 
@@ -33,6 +34,8 @@ class _SpaceViewState extends State<SpaceView>{
   }
 
   @override
+  // given context for widget placement, returns a widget with the top bar, input for space title and desc
+  // and bottom nav bar with different actions
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 253, 253, 253),
@@ -43,7 +46,7 @@ class _SpaceViewState extends State<SpaceView>{
         fontWeight: FontWeight.bold,
         fontSize: 35,),
         ),
-        leading: IconButton(
+        leading: IconButton( // back without saving
           icon: const Icon(Icons.arrow_back, color: Colors.white, semanticLabel: 'Back to all spaces'),
           onPressed: () {
             Navigator.pop(context, this); //_popBack(context);
@@ -126,7 +129,7 @@ class _SpaceViewState extends State<SpaceView>{
                 undo();
               } else if (index == 2) {
                 redo();
-              } else { //TODO: idk how to delete
+              } else { 
                 _deleteSpace(context);
               }
             },
@@ -142,7 +145,7 @@ class _SpaceViewState extends State<SpaceView>{
     );
   }
 
-// undos a singular typing change
+// undoes a singular typing change
   void undo() {
     if (pastDesc.isNotEmpty) {
       final lastValue = pastDesc.removeLast();

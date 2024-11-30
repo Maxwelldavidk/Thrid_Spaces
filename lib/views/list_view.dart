@@ -6,6 +6,7 @@ import 'package:thirdspaces/providers/position_provider.dart'; // Import for cur
 import 'package:thirdspaces/models/space.dart';
 import 'package:thirdspaces/views/space_view.dart';
 
+// User interface for viewing spaces as a list
 class ListSpacesView extends StatelessWidget {
   const ListSpacesView({super.key});
 

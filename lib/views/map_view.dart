@@ -3,11 +3,13 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
 
+// map interface for all saved spaces
 class MapView extends StatefulWidget {
   @override
   _MapViewState createState() => _MapViewState();
 }
 
+// state for map interface
 class _MapViewState extends State<MapView> {
   LatLng? userLocation;
   List<LatLng> landmarks = [];
@@ -18,6 +20,7 @@ class _MapViewState extends State<MapView> {
     _getUserLocation();
   }
 
+  // returns a future with either the users location or an error message bar
   Future<void> _getUserLocation() async {
     bool serviceEnabled;
     LocationPermission permission;
@@ -57,6 +60,7 @@ class _MapViewState extends State<MapView> {
     });
   }
 
+  // adds a marker to the map
   void _addLandmark() {
     if (userLocation != null) {
       setState(() {
@@ -65,6 +69,7 @@ class _MapViewState extends State<MapView> {
     }
   }
 
+  // given context for widget placement, returns a widget with the map and bottom nav bar
   @override
   Widget build(BuildContext context) {
     return Scaffold(
