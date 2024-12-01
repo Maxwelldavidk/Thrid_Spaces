@@ -41,7 +41,7 @@ class _SpaceViewState extends State<SpaceView>{
       backgroundColor: const Color.fromARGB(255, 253, 253, 253),
       appBar: AppBar(
         backgroundColor: const Color.fromARGB(255, 49, 48, 73), 
-        title: Text('Welcome to Your Space', 
+        title: Text('Your Space', 
         style: GoogleFonts.inter(color: const Color.fromARGB(255, 216, 217, 227),
         fontWeight: FontWeight.bold,
         fontSize: 35,),
