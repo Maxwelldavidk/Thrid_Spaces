@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:thirdspaces/providers/spaces_provider.dart';
 
 import '../models/space.dart';
+import '../views/space_view.dart';
 
 class MapView extends StatefulWidget {
   const MapView({super.key});
@@ -16,7 +17,7 @@ class MapView extends StatefulWidget {
 
 class _MapViewState extends State<MapView> {
   LatLng? userLocation;
-  List<LatLng> landmarks = [];
+  Map<LatLng, Space> landmarks = {}; // Map to link LatLng to Space objects
 
   @override
   void initState() {
@@ -36,7 +37,9 @@ class _MapViewState extends State<MapView> {
   // Update landmarks whenever the spaces list changes
   void _updateLandmarks(List<Space> spaces) {
     setState(() {
-      landmarks = spaces.map((space) => LatLng(space.latitude, space.longitude)).toList();
+      landmarks = {
+        for (var space in spaces) LatLng(space.latitude, space.longitude): space
+      };
     });
   }
 
@@ -86,15 +89,6 @@ class _MapViewState extends State<MapView> {
     });
   }
 
-  // Add the user's current location as a landmark
-  void _addLandmark() {
-    if (userLocation != null) {
-      setState(() {
-        landmarks.add(userLocation!);
-      });
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     // Listen to spaces changes from the provider
@@ -129,22 +123,53 @@ class _MapViewState extends State<MapView> {
                       ),
                     ),
                     // Landmarks markers
-                    ...landmarks.map(
-                      (landmark) => Marker(
-                        point: landmark,
-                        child: Icon(
-                          Icons.location_on,
-                          color: Colors.red,
-                          size: 30,
-                        ),
-                      ),
+                    ...landmarks.entries.map(
+                      (entry) {
+                        final LatLng position = entry.key;
+                        final Space space = entry.value;
+
+                        return Marker(
+                          point: position,
+                          child: GestureDetector(
+                            onTap: () async {
+                              // Navigate to SpaceView when tapped
+                              final updatedSpace = await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => SpaceView(space: space),
+                                ),
+                              );
+                              // If space was updated, save it to the provider
+                              if (updatedSpace != null && updatedSpace is Space) {
+                                spacesProvider.upsertSpace(updatedSpace);
+                              }
+                            },
+                            child: Icon(
+                              Icons.location_on,
+                              color: Colors.red,
+                              size: 30,
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),
               ],
             ),
       floatingActionButton: FloatingActionButton(
-        onPressed: _addLandmark,
+        onPressed: () {
+          if (userLocation != null) {
+            final newSpace = Space(
+              id: DateTime.now().millisecondsSinceEpoch, // Example unique ID
+              name: "New Landmark",
+              latitude: userLocation!.latitude,
+              longitude: userLocation!.longitude,
+              description: "Enter a description. "
+            );
+            spacesProvider.upsertSpace(newSpace); // Add new space to provider
+          }
+        },
         child: Icon(Icons.add),
       ),
     );
