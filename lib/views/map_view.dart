@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:provider/provider.dart';
+import 'package:thirdspaces/providers/spaces_provider.dart';
 
-// map interface for all saved spaces
+import '../models/space.dart';
+
 class MapView extends StatefulWidget {
   const MapView({super.key});
 
@@ -11,7 +14,6 @@ class MapView extends StatefulWidget {
   State<MapView> createState() => _MapViewState();
 }
 
-// state for map interface
 class _MapViewState extends State<MapView> {
   LatLng? userLocation;
   List<LatLng> landmarks = [];
@@ -20,9 +22,25 @@ class _MapViewState extends State<MapView> {
   void initState() {
     super.initState();
     _getUserLocation();
+    _initializeLandmarks();
   }
 
-  // returns a future with either the users location or an error message bar
+  // Initialize landmarks by fetching spaces from the provider
+  void _initializeLandmarks() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final spacesProvider = Provider.of<SpacesProvider>(context, listen: false);
+      _updateLandmarks(spacesProvider.spaces);
+    });
+  }
+
+  // Update landmarks whenever the spaces list changes
+  void _updateLandmarks(List<Space> spaces) {
+    setState(() {
+      landmarks = spaces.map((space) => LatLng(space.latitude, space.longitude)).toList();
+    });
+  }
+
+  // Returns a future with either the user's location or an error message
   Future<void> _getUserLocation() async {
     bool serviceEnabled;
     LocationPermission permission;
@@ -68,7 +86,7 @@ class _MapViewState extends State<MapView> {
     });
   }
 
-  // adds a marker to the map
+  // Add the user's current location as a landmark
   void _addLandmark() {
     if (userLocation != null) {
       setState(() {
@@ -77,9 +95,12 @@ class _MapViewState extends State<MapView> {
     }
   }
 
-  // given context for widget placement, returns a widget with the map and bottom nav bar
   @override
   Widget build(BuildContext context) {
+    // Listen to spaces changes from the provider
+    final spacesProvider = Provider.of<SpacesProvider>(context);
+    _updateLandmarks(spacesProvider.spaces);
+
     return Scaffold(
       appBar: AppBar(
         title: Text("MapView"),
@@ -93,8 +114,7 @@ class _MapViewState extends State<MapView> {
               ),
               children: [
                 TileLayer(
-                  urlTemplate:
-                      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                   userAgentPackageName: 'com.example.app',
                 ),
                 MarkerLayer(
