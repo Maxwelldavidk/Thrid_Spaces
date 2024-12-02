@@ -96,9 +96,6 @@ class _MapViewState extends State<MapView> {
     _updateLandmarks(spacesProvider.spaces);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text("MapView"),
-      ),
       body: userLocation == null
           ? Center(child: CircularProgressIndicator())
           : FlutterMap(
@@ -157,7 +154,7 @@ class _MapViewState extends State<MapView> {
                 ),
               ],
             ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: FloatingActionButton.small(
         onPressed: () {
           if (userLocation != null) {
             final newSpace = Space(
@@ -170,8 +167,10 @@ class _MapViewState extends State<MapView> {
             spacesProvider.upsertSpace(newSpace); // Add new space to provider
           }
         },
-        child: Icon(Icons.add),
-      ),
+        shape: CircleBorder(),
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        child: Icon(Icons.add, color: Colors.white,),
+      )
     );
   }
 }
