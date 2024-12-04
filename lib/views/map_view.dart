@@ -155,16 +155,29 @@ class _MapViewState extends State<MapView> {
               ],
             ),
       floatingActionButton: FloatingActionButton.small(
-        onPressed: () {
+        onPressed: () async {
           if (userLocation != null) {
-            final newSpace = Space(
-              name: "New Landmark",
-              latitude: userLocation!.latitude,
-              longitude: userLocation!.longitude,
-              description: "Enter a description. "
-            );
-            spacesProvider.upsertSpace(newSpace); // Add new space to provider
+            if (context.mounted) {
+              final newSpace = await Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => SpaceView(
+                    space: Space(
+                      latitude: userLocation!.latitude, 
+                      longitude: userLocation!.longitude,
+                      name: '',
+                      description: '',
+                    ),
+                  ),
+                ),
+              );
+              // If a new space was created, save it to the provider
+              if (newSpace != null && newSpace is Space) {
+                    spacesProvider.upsertSpace(newSpace);
+              }
+            }
           }
+          
         },
         shape: CircleBorder(),
         backgroundColor: Theme.of(context).colorScheme.primary,
