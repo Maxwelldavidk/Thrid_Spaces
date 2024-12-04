@@ -158,7 +158,6 @@ class _MapViewState extends State<MapView> {
         onPressed: () {
           if (userLocation != null) {
             final newSpace = Space(
-              id: DateTime.now().millisecondsSinceEpoch, // Example unique ID
               name: "New Landmark",
               latitude: userLocation!.latitude,
               longitude: userLocation!.longitude,
