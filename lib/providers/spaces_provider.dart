@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:isar/isar.dart';
 import 'package:thirdspaces/models/space.dart';
 import 'package:thirdspaces/models/spaces.dart';
 
 // Provider to manage changes to user's saves Spaces
 class SpacesProvider extends ChangeNotifier {
   final Spaces _spaces; // The list of Spaces managed by this provider
+  final Isar isar;
 
   // Simple constructor which initializes the provider with the given Spaces
-  SpacesProvider({required Spaces spaces}) : _spaces = spaces;
+  SpacesProvider({required this.isar}) : _spaces = Spaces(isar: isar);
 
   List<Space> get spaces => _spaces.spaces;
 
