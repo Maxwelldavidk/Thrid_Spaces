@@ -32,10 +32,12 @@ class Spaces {
   }
 
   Future<void> deleteSpace(Space space) async {
-    _spaces.remove(space);
+    if(space.id != null){
+      _spaces.remove(space);
 
-    await _isar.writeTxn(() {
-      return _isar.spaces.delete(space.id!);
-    });
+      await _isar.writeTxn(() {
+        return _isar.spaces.delete(space.id!);
+      });
+    }
   }
 }
