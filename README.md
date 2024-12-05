@@ -21,7 +21,7 @@ Providers - lib/providers
 - spaces_provider - uses isar to upsert and delete spaces. 
 
 Views - lib/views
-- list_view.dart (ListSpacesView) -> 
+- list_view.dart (ListSpacesView) -> ListSpacesView, this takes in the provider for Spaces and the positionProvider and populates the app in a listview with all of the Space entries. 
 - loading_screen.dart -> Place holder if user can't show their location. 
 - map_view.dart -> Uses Geolocator StatefulWidget that Takes in the users location info, acquires permission, takes in spacesProvider to populate the markers on the map. 
 
