@@ -16,7 +16,7 @@ class MapView extends StatefulWidget {
 }
 
 class _MapViewState extends State<MapView> {
-  LatLng? userLocation;
+  LatLng? userLocation; //store user lat and longitude
   Map<LatLng, Space> landmarks = {}; // Map to link LatLng to Space objects
 
   @override
