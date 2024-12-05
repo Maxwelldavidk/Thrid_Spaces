@@ -1,16 +1,35 @@
 # thirdspaces
 
-A new Flutter project.
+Third places act as a core setting for informal public life, offering connection, community, and relaxation outside home or the workplace (Oldenburg, 1989). 
 
-## Getting Started
+In our app, users are able to save locations on a map as 3rd spaces, jot down how they are feeling and view each of their enries across app instance. 
 
-This project is a starting point for a Flutter application.
+## How to build and run the project 
+1. Run 
+    `git clone https://gitlab.cs.washington.edu/annikalm/third-spaces`
+    in your folder of choice
+2. Run `flutter pub get` to install the packages. 
+3. `flutter run` to build the app. It should prompt you for a number, type 1 to run on macOs. 
 
-A few resources to get you started if this is your first Flutter project:
+## Layout and Project Structure
+Models - lib/models
+- space - defines the space model to be able to be upserted with spaces
+- spaces - implements isar to be able to upsert spaces into the ISAR database. 
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Providers - lib/providers
+- position_provider - provides the users position information using geoLocator. 
+- spaces_provider - uses isar to upsert and delete spaces. 
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Views - lib/views
+- list_view.dart (ListSpacesView) -> 
+- loading_screen.dart -> Place holder if user can't show their location. 
+- map_view.dart -> Uses Geolocator StatefulWidget that Takes in the users location info, acquires permission, takes in spacesProvider to populate the markers on the map. 
+
+Main.dart - handles ISAR for Spaces, providers like SpacesProvider and PositionProvider using Consumers and ChangeNotifierProviders. Also manages NavigationBar logic for switching between 
+
+
+
+
+
+
+
