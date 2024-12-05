@@ -67,7 +67,7 @@ class _MyHomePageState extends State<MyHomePage> {
       builder: (context, positionProvider, child) {
         if (!positionProvider.positionKnown) {
           return const LoadingScreen();
-        }
+        } 
 
         return Scaffold(
           appBar: AppBar(
@@ -99,6 +99,7 @@ class _MyHomePageState extends State<MyHomePage> {
             },
           ),
         );
+        
       },
     );
   }

@@ -46,9 +46,15 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
-    <key>NSAllowsArbitraryLoads</key>
-    <true/>
+	<dict>
+    	<key>NSAllowsArbitraryLoads</key>
+    	<true/>
+	</dict>
 	<key>NSLocationUsageDescription</key>
 	<string>to use geolocator</string>	
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>We need your location to display spaces on the map.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>We need your location to recommend spaces near you.</string>
 </dict>
 </plist>
