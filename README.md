@@ -27,9 +27,16 @@ Views - lib/views
 
 Main.dart - handles ISAR for Spaces, providers like SpacesProvider and PositionProvider using Consumers and ChangeNotifierProviders. Also manages NavigationBar logic for switching between 
 
+## Data Design and Data Flow 
+We used ISAR and Providers to be able to populate our location information between different views such as main and list_view or map_views using ChangeNotifierProviders and Consumer<Provider>.
 
+Below our the data structures and custom objects we created: 
 
-
+Space Scheme ISAR to handle our data structure for Space objects, which have id, lat, long, name, desc, 
+Spaces ISAR: We handle a list of the user’s Space objects using Spaces, allowing upsert and remove logic. 
+Position Provider: We used a position provider to keep track of the user's location
+Position Provider fields: latitude, longitude, position known, _positionTimer for updating the user's location
+We used Geolocator_Apple as well to interface with iOS and macOS to get custom user position information as well. requiring user permission with info.plist keys. 
 
 
 
