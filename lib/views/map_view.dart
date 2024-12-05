@@ -177,8 +177,8 @@ class _MapViewState extends State<MapView> {
               }
             }
           }
-          
         },
+        tooltip: 'Add a new space',
         shape: CircleBorder(),
         backgroundColor: Theme.of(context).colorScheme.primary,
         child: Icon(Icons.add, color: Colors.white,),
