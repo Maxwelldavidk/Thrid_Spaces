@@ -9,7 +9,7 @@ In our app, users are able to save locations on a map as 3rd spaces, jot down ho
     `git clone https://gitlab.cs.washington.edu/annikalm/third-spaces`
     in your folder of choice
 2. Run `flutter pub get` to install the packages. 
-3. `flutter run` to build the app. It should prompt you for a number, type 1 to run on macOs. 
+3. `flutter run` to build the app. It should prompt you for a number, run on either Windows or MacOS. (The app hasn't been tested on other devices like Android.)
 
 ## Layout and Project Structure
 Models - lib/models

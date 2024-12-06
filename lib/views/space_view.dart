@@ -48,6 +48,7 @@ class _SpaceViewState extends State<SpaceView>{
         ),
         leading: IconButton( // back without saving
           icon: const Icon(Icons.arrow_back, color: Colors.white, semanticLabel: 'Back to all spaces'),
+          tooltip: 'Back (without saving)',
           onPressed: () {
             Navigator.pop(context, this); //_popBack(context);
           },
@@ -149,14 +150,15 @@ class _SpaceViewState extends State<SpaceView>{
   void undo() {
     if (pastDesc.isNotEmpty) {
       final lastValue = pastDesc.removeLast();
+  
       if (pastDesc.isNotEmpty) { // if its not empty again then i can set it to the last thing
-        futureDesc.add(lastValue);
+        futureDesc.add(lastValue); //lastValue
         setState(() {
           descriptionController.text = pastDesc.last;
         });
         currentText = pastDesc.last;
       } else {
-        pastDesc.add(lastValue);
+        pastDesc.add(lastValue); // lastValue
       }
     }
   }
